@@ -3,10 +3,10 @@
 ## Install
 
 ```sh
-pipx install git+https://github.com/simplifiedmachine/system-diff   # until the first release on PyPI
+pipx install system-diff
 ```
 
-or `pip install` the same URL into a virtual environment. Python 3.11 or newer; no other dependency. Both
+or `pip install system-diff` into a virtual environment. Python 3.11 or newer; no other dependency. Both
 `system-diff` and the shorter `sysdiff` are installed.
 
 ## The first map

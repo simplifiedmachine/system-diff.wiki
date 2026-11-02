@@ -7,7 +7,7 @@ understood, and from then on you see only what is new.
 ## Set up (Claude Code)
 
 ```sh
-pipx install git+https://github.com/simplifiedmachine/system-diff
+pipx install system-diff
 pipx inject system-diff mcp        # the MCP server's one dependency
 system-diff setup claude           # for every project; --scope project (shared) or --scope local (you, this repo)
 ```

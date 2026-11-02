@@ -3,8 +3,8 @@
 ## The system diff as a comment
 
 Copy [`.github/workflows/system-diff.yml`](https://github.com/simplifiedmachine/system-diff/blob/main/.github/workflows/system-diff.yml)
-into your repository, and change its install step to install system-diff (`pip install git+https://github.com/simplifiedmachine/system-diff`,
-or `pip install system-diff` once it is on PyPI). On every pull request it:
+into your repository, and change its install step to install system-diff (`pip install system-diff`).
+On every pull request it:
 
 1. runs `system-diff diff --base origin/<base branch> --head HEAD` (the checkout is the pull request merged into its
    base, so this is exactly what merging would do);
