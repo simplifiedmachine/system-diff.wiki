@@ -18,4 +18,5 @@ code, byte for byte. So a part that did not change keeps its place, and a pictur
 - [How it reads code](How-it-reads-code): what is observed and what is declared, and the limits
 - [Pictures](Pictures): reading the map and the diff, and drawing your own pictures
 - [In pull requests](In-pull-requests): the GitHub workflow, and CI that keeps the README map current
-- [Roadmap](Roadmap): AI coding agents, the live page, the MCP server
+- [With AI coding agents](With-AI-coding-agents): the hook, the live page, checkpoints and the MCP server
+- [Roadmap](Roadmap): what comes next

@@ -17,7 +17,8 @@ files there are out of date; that is the CI check.
 
 `system-diff diff --base A [--head B | --head .] [--out DIR] [--narrate]`
 
-What changes from `A` to `B` (default `HEAD`); `--head .` is the working tree, uncommitted changes included. Both sides
+What changes from `A` to `B` (default `HEAD`). `--head .` is the working tree, uncommitted and untracked files
+included; `--base checkpoint` is what you last marked as seen (HEAD until you mark something). Both sides
 are read with the head's config, so a part keeps one name. Writes `diff.json`, `plan.txt`, `headline.txt`, `diff.svg`
 (only when something structural changed) and `narrative.md`.
 
@@ -59,3 +60,36 @@ here first, then Playwright (`pip install "system-diff[png]"`, then `playwright 
 `system-diff summarize --diff diff.json`
 
 The `--narrate` summary alone, for a diff already made.
+
+## checkpoint
+
+`system-diff checkpoint [--ref REF]`
+
+Marks the working tree (or `REF`) as what you have seen. `--base checkpoint` in `diff` and `watch` then starts there.
+See [With AI coding agents](With-AI-coding-agents).
+
+## watch
+
+`system-diff watch [--base checkpoint] [--port 8765] [--interval 2]`
+
+A live page at http://127.0.0.1:8765/ with the diff from `--base` to the working tree. It redraws when a file
+changes and has a **Mark as seen** button. Ctrl-C stops it.
+
+## setup claude
+
+`system-diff setup claude [--scope user|project|local] [--undo]`
+
+Adds the Stop hook, the skill and the MCP server to Claude Code, and prints each change. `--undo` removes them.
+
+## hook
+
+`system-diff hook`
+
+What the Stop hook runs: one line on what changed since the checkpoint, as `{"systemMessage": …}`, or nothing. It
+always exits 0, so it never gets in the agent's way.
+
+## mcp
+
+`system-diff mcp`
+
+The MCP server over stdio (needs the `mcp` extra): `system_map`, `system_diff`, `draw`, `checkpoint`.
