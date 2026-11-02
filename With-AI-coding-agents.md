@@ -34,6 +34,13 @@ exactly what it added.
 5. Press **Mark as seen** (or run `system-diff checkpoint`, or ask the agent to call `checkpoint`). The next diff starts
    from there.
 
+## If the line does not show
+
+The hook answers Claude Code with `{"systemMessage": "…"}`, which Claude Code's hooks documentation describes as a
+message shown to the user; plain output of a Stop hook only reaches the debug log. To check that it runs, type `/hooks`
+in Claude Code, or start it with `claude --debug`. The hook always exits 0 and has a 30-second timeout, so it can
+never hold up the end of a turn.
+
 ## What "the working tree" and "the checkpoint" are
 
 - The working tree is read as a **snapshot**: a commit made with a temporary index, so untracked files count and
